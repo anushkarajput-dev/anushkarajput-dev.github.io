@@ -15,7 +15,7 @@ export default defineConfig({
     transformIndexHtml: (html) => html
       .replace("<!--plain-page-->", () => plainPage())
       .replace("<!--resume-->", () => (me.resume ? `<a class="wide-only" href="./${me.resume}" download>Resume</a>` : ""))
-      .replace("<!--headline-->", () => esc(me.headline).replace("human", "<b>human</b>").replace("loop", "<b>loop</b>"))
+      .replace("<!--headline-->", () => esc(me.headline).replace(" in ", "<br>in "))
       .replace("<!--story-->", () => me.story.map((s) => `<span>${esc(s)}</span>`).join(" "))
       .replace("<!--now-->", () => esc(`${me.now} ${me.looking}`)),
   }],

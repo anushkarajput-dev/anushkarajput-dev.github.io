@@ -12,10 +12,13 @@ import { clamp01, FOG, FOG_DENSITY, hot, Kit, mix, v3 } from "./kit";
 import { buildGate, buildLandmarks, buildLooseThings, type Stop } from "./landmarks";
 import { buildSkyline } from "./skyline";
 import type { Sound } from "./sound";
+import { buildTrail } from "./trail";
 import { buildRain, buildSky, buildTraffic } from "./weather";
 
-/** Seconds into the opening. The headline in base.css uses the same moment. */
+/** Seconds into the opening: when the light trail reaches the auto. */
 const SIGN_ON = 2.3;
+/** Degrees of view, top to bottom, on an upright phone. */
+const TALL_FOV = 68;
 
 export type Mode = "title" | "drive" | "os";
 const STEP = 1 / 60, PAD = 5, START = { x: 2.6, z: 60 };
@@ -30,11 +33,13 @@ export class City {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(55, 1, 0.1, 900);
+  private readonly name = document.querySelector("#title h1")!;
   private readonly composer: EffectComposer;
   private readonly bloom: UnrealBloomPass;
   private readonly ground: Ground;
   private readonly kit: Kit;
   private readonly rain;
+  private readonly trail: ReturnType<typeof buildTrail>;
   private readonly tick: ((t: number) => void)[];
   private readonly pads = new Map<string, THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>>();
   private readonly aim = v3(0, 3, 40);
@@ -79,6 +84,7 @@ export class City {
     buildLooseThings(kit);
     this.rain = buildRain(scene);
     this.auto = new Auto(kit, START.x, START.z);
+    this.trail = buildTrail(scene, START.x, START.z);
     for (const s of this.stops) {
       const ring = new THREE.Mesh(new THREE.RingGeometry(PAD - 0.35, PAD, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, color: hot(places[s.id].color, 1.6) }));
       ring.position.set(s.pad.x, 0.05, s.pad.z);
@@ -157,6 +163,7 @@ export class City {
   advance(dt: number) {
     this.time += dt;
     this.lightSign();
+    this.trail(this.time, dt, this.mode === "title", this.calm);
     this.lag = Math.min(this.lag + dt, STEP * 5);
     this.controls.read();
     while (this.lag >= STEP) {
@@ -190,8 +197,16 @@ export class City {
     const stop = this.here && this.parked > 0.35 ? this.stops.find((s) => s.id === this.here) : undefined;
     if (this.mode === "title") {
       const sway = this.calm ? 0 : Math.sin(this.time * 0.22);
-      want.copy(auto.position).add(v3(tall ? -1.5 : -5.6 + sway * 0.7, tall ? 4.4 : 1.9 + sway * 0.25, tall ? 14 : 8.4));
-      look.copy(auto.position).add(tall ? v3(-1.5, -3.4, -14) : v3(-3.2, 3.6, -16));
+      if (tall) {
+        // Phones: tilt down until the wheels stand just above the name, however tall the text is.
+        const up = 3, back = 14, wheels = this.name.getBoundingClientRect().top / innerHeight - 0.03;
+        const tilt = Math.atan(up / (back - 1.3)) + Math.atan((1 - 2 * wheels) * Math.tan(THREE.MathUtils.degToRad(TALL_FOV / 2)));
+        want.copy(auto.position).add(v3(-1.2, up, back));
+        look.copy(want).add(v3(0, -Math.tan(tilt) * 28, -28));
+      } else {
+        want.copy(auto.position).add(v3(-5.6 + sway * 0.7, 1.9 + sway * 0.25, 8.4));
+        look.copy(auto.position).add(v3(-3.2, 3.6, -16));
+      }
     } else if (stop) {
       const dir = stop.focus.clone().sub(auto.position).setY(0).normalize(), side = v3(-dir.z, 0, dir.x);
       const far = tall ? 19 : 14.5;
@@ -212,7 +227,7 @@ export class City {
     camera.position.y = Math.max(0.7, camera.position.y);
     this.aim.lerp(look, 1 - Math.exp(-dt * (stop ? 2.2 : this.mode === "title" ? 2 : 8)));
     camera.lookAt(this.aim);
-    const fov = (tall ? 68 : 54) + (this.controls.boost && !this.calm ? 9 : 0) * fast + fast * 5;
+    const fov = (tall ? TALL_FOV : 54) + (this.controls.boost && !this.calm ? 9 : 0) * fast + fast * 5;
     if (Math.abs(fov - camera.fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
   }
 

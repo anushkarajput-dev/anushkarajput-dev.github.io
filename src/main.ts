@@ -7,7 +7,6 @@ import "./styles/base.css";
 import "./styles/doc.css";
 import "./styles/os.css";
 import { me, places } from "./content";
-import { buildLoop } from "./loop";
 import { AnushkaOS } from "./os/os";
 import type { City } from "./world/city";
 
@@ -63,7 +62,6 @@ function drawMap(c: City) {
 }
 
 async function load() {
-  await buildLoop($("#loop"), me.story);
   try {
     const [{ City }, { Controls }, { Sound }] = await Promise.all([import("./world/city"), import("./world/controls"), import("./world/sound")]);
     const s = new Sound(), controls = new Controls($(".pad"), $(".pad i"), $(".brake"), $(".boost"));

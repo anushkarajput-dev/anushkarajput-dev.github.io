@@ -29,7 +29,7 @@ const GITHUB = "https://github.com/anushkarajput-dev";
 export const me = {
   name: "Anushka Rajput",
   line: "I build agents that run real operations.",
-  /** The landing page opens on these. The story is three lines that ride the ring around the name. */
+  /** The landing page opens on these. */
   headline: "The human in the loop.",
   story: ["AI does the talking.", "Code makes the decisions.", "I build the loop."],
   now: "Final-year computer science student and software engineering intern at Sanas, in Bengaluru.",

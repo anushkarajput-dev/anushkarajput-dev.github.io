@@ -1,0 +1,79 @@
+#os { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; background: rgb(8 10 20 / 0.62); }
+#os .desk { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#os .icons { position: absolute; inset: 1.1rem auto 0.6rem 0.9rem; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 0.35rem; }
+#os .icons button { width: 6.4rem; }
+#os .icons button { display: grid; justify-items: center; gap: 0.35rem; padding: 0.55rem 0.2rem; border-radius: 4px; font-size: 0.86rem; line-height: 1.1; text-shadow: 0 1px 4px #000; }
+#os .icons button:hover { background: rgb(255 255 255 / 0.1); }
+.glyph { display: grid; place-items: center; width: 2.5rem; height: 2.1rem; background: var(--auto); color: #171100; font: 400 1rem/1 var(--mono); border-radius: 3px 9px 3px 3px; text-shadow: none; flex: none; }
+#os footer { display: flex; align-items: center; gap: 0.9rem; padding: 0.5rem 0.9rem; padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); background: var(--ink); border-top: 1px solid var(--line); font-size: 0.92rem; }
+#os footer b { font: 400 0.95rem var(--mono); color: var(--auto); }
+#os .tabs { display: flex; gap: 0.35rem; flex: 1; min-width: 0; overflow-x: auto; }
+#os .tabs button { padding: 0.3rem 0.7rem; border-radius: 3px; color: var(--dim); white-space: nowrap; }
+#os .tabs button:hover { color: var(--text); }
+#os .tabs [aria-current="true"] { background: var(--panel-2); color: var(--text); }
+#os time { color: var(--dim); white-space: nowrap; }
+#os .leave { border: 1px solid var(--line); border-radius: 4px; padding: 0.3rem 0.7rem; white-space: nowrap; }
+#os .leave:hover { border-color: var(--auto); }
+
+.win { position: absolute; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 18px 50px rgb(0 0 0 / 0.55); min-width: 16rem; }
+.win:focus-visible { outline: none; }
+.win > header { display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 0.9rem; background: var(--panel-2); color: var(--dim); border-radius: 5px 5px 0 0; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.win.front > header { background: var(--auto); color: #171100; }
+.win > header h2 { font: 400 0.92rem/2.3 var(--mono); }
+.win > header button { width: 2.6rem; height: 2.1rem; font-size: 1.3rem; line-height: 1; }
+.win > header button:hover { background: rgb(0 0 0 / 0.18); }
+.win > .body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.win .doc { padding: 1.4rem 1.6rem 1.8rem; }
+
+.folder { display: grid; padding: 0.6rem; }
+.folder button { display: flex; align-items: center; gap: 0.9rem; text-align: left; padding: 0.55rem 0.7rem; border-radius: 4px; }
+.folder button:hover { background: var(--panel-2); }
+.folder b { display: block; font: 700 1.15rem/1.2 var(--display); }
+.folder small { color: var(--dim); font-size: 0.92rem; }
+
+.term { height: 100%; overflow: auto; padding: 0.9rem 1.1rem; font: 400 0.92rem/1.6 var(--mono); background: #090c16; cursor: text; border-radius: 0 0 5px 5px; }
+.term .out > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+.term b { font-weight: 400; color: var(--auto); }
+.term i { font-style: normal; color: var(--sky); }
+.term a { color: var(--sky); }
+.term .ps { color: var(--leaf); white-space: nowrap; }
+.term .bad, .term .fail { color: var(--chilli); }
+.term .pass { color: var(--leaf); } .term .skip { color: var(--auto); }
+.dim { color: var(--dim); }
+.term label { display: flex; gap: 0.7rem; }
+.term input { flex: 1; min-width: 0; background: none; border: 0; outline: none; caret-color: var(--auto); padding: 0; }
+
+.tools { display: grid; grid-template-columns: 12.5rem 1fr; height: 100%; }
+.tools nav { padding: 0.6rem; border-right: 1px solid var(--line); display: grid; align-content: start; gap: 0.15rem; }
+.tools nav button { text-align: left; font: 400 0.86rem/1.4 var(--mono); padding: 0.45rem 0.6rem; border-radius: 3px; }
+.tools nav button:hover { background: var(--panel-2); }
+.tools nav [aria-current="true"] { background: var(--panel-2); color: var(--auto); }
+.tools section { padding: 1.2rem 1.4rem; overflow: auto; }
+.tools h1 { font: 400 1.25rem var(--mono); color: var(--auto); letter-spacing: 0; }
+.tools form { display: grid; gap: 0.8rem; justify-items: start; margin: 1rem 0; }
+.tools label { display: grid; gap: 0.25rem; width: 100%; max-width: 22rem; font: 400 0.86rem var(--mono); }
+.tools input, .tools select { font: 400 1rem var(--body); background: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0.5rem 0.7rem; width: 100%; }
+.tools .primary { font-size: 1.02rem; }
+.tools pre { font: 400 0.84rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: #090c16; border-radius: 4px; padding: 0.8rem 1rem; }
+.tools details { margin: 0.9rem 0; } .tools summary { cursor: pointer; } .tools details pre { margin-top: 0.5rem; }
+.tools .dim { font-size: 0.92rem; }
+
+.game { padding: 1.4rem 1.6rem; }
+.game blockquote { font: 600 1.75rem/1.25 var(--display); margin: 1.1rem 0 1.4rem; }
+.game .blank { color: var(--auto); }
+.choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choices button { font: 400 1rem var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0.55rem 0.9rem; }
+.choices button:not(:disabled):hover { border-color: var(--auto); }
+.choices .yes { border-color: var(--leaf); color: var(--leaf); } .choices .no { border-color: var(--chilli); color: var(--chilli); }
+.game .said { margin-top: 1.2rem; min-height: 2.8rem; } .game .said .primary { margin-left: 0.8rem; padding: 0.6em 1em; font-size: 1rem; }
+.game .score { font: 700 2.4rem var(--display); color: var(--auto); } .game .score ~ .primary { margin-top: 1.2rem; }
+
+@media (max-width: 47.5rem) {
+  #os .icons { display: grid; grid-auto-rows: min-content; grid-template-columns: repeat(4, 1fr); width: calc(100% - 1.8rem); }
+  #os .icons button { width: auto; }
+  .win { inset: 0 !important; border: 0; border-radius: 0; }
+  .win > header { border-radius: 0; } .win > header button { width: 3.2rem; height: 2.8rem; }
+  #os time, #os footer b { display: none; }
+  .tools { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .tools nav { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .term { font-size: 0.82rem; }
+}

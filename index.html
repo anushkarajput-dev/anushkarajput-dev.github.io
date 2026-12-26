@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anushka Rajput: software engineer, AI agents</title>
+  <meta name="description" content="Anushka Rajput builds AI agents that run real operations. Drive an auto-rickshaw through the projects, or read them on one plain page.">
+  <link rel="canonical" href="https://anushkarajput-dev.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anushkarajput-dev.github.io/">
+  <meta property="og:title" content="Anushka Rajput: the human in the loop">
+  <meta property="og:description" content="AI does the talking. Code makes the decisions. I build the loop.">
+  <meta property="og:image" content="https://anushkarajput-dev.github.io/card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0e18">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body class="title">
+  <canvas id="city" aria-hidden="true"></canvas>
+
+  <main id="title">
+    <div class="stage"><div class="scene"><h1>Anushka<br>Rajput</h1><div id="loop" aria-hidden="true"></div></div></div>
+    <p class="headline"><!--headline--></p>
+    <p class="story"><!--story--></p>
+    <p class="now"><!--now--></p>
+    <div class="actions">
+      <button id="go" class="primary" disabled>Starting the auto</button>
+      <a class="plain" href="./work/">Just show me the work</a>
+    </div>
+    <p class="tip" role="status"><span class="by-key">Press <kbd>`</kbd> any time for </span><span class="by-tap">Or open </span><button id="tip-os">AnushkaOS</button></p>
+  </main>
+
+  <div id="hud" hidden>
+    <div class="bar">
+      <button id="to-os">AnushkaOS <kbd>`</kbd></button>
+      <a href="./work/">Plain page</a>
+      <!--resume-->
+      <button id="sound" aria-pressed="false">Sound is off</button>
+    </div>
+    <nav id="map" aria-label="Places in the city"><div class="area"></div><p></p></nav>
+    <div id="card" aria-live="polite" hidden><div><h2></h2><p></p></div><button class="primary">Open <kbd>E</kbd></button></div>
+    <p id="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive <kbd>Shift</kbd> boost <kbd>Space</kbd> drift <kbd>R</kbd> start over</p>
+    <div id="touch">
+      <div class="pad" aria-label="Steer and drive"><i></i></div>
+      <div class="pedals"><button class="boost">Boost</button><button class="brake">Brake</button></div>
+    </div>
+  </div>
+
+  <div id="os" hidden></div>
+  <noscript><p class="noscript">This page needs JavaScript. <a href="./work/">The plain page</a> does not.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

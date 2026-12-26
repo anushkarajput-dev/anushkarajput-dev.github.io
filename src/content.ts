@@ -39,7 +39,7 @@ export const me = {
   handle: "anushkarajput-dev",
   /** A PDF in public/, such as "resume.pdf". While this is empty, the site has no resume links at all. */
   resume: "" as string,
-  linkedin: "https://www.linkedin.com/in/anushka-rajput-ba7b942a2/",
+  linkedin: "https://www.linkedin.com/in/anushkarajput-dev/",
 };
 
 export const projects: Project[] = [

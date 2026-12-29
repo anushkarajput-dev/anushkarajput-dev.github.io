@@ -20,5 +20,5 @@ section > dl { margin-top: 1.5rem; }
 @media print {
   :root { --text: #111; --dim: #444; --auto: #111; --leaf: #111; --sky: #111; --line: #bbb; color-scheme: light; }
   body { background: #fff; font-size: 10pt; } .back { display: none; } .top { padding-top: 0; } .top h1 { font-size: 30pt; }
-  section { margin-top: 14pt; } section > .doc { padding: 7pt 0; break-inside: avoid; } .doc h3, .results dt { font-size: 14pt; } .doc .lead { font-size: 11pt; margin: 3pt 0; } .results { margin: 4pt 0; }
+  section { margin-top: 14pt; } h2 { break-after: avoid; } section > .doc { padding: 7pt 0; break-inside: avoid; } .doc h3, .results dt { font-size: 14pt; } .doc .lead { font-size: 11pt; margin: 3pt 0; } .results { margin: 4pt 0; }
 }

@@ -33,7 +33,7 @@ export const contactDoc = () => `<article class="doc"><header><h1>Say hello</h1>
 /** The plain page: everything, no 3D, prints to a clean résumé. */
 export const plainPage = () => `
   <header class="top"><h1>${me.name}</h1><p class="lead">${esc(me.line)}</p><p>${esc(me.now)} ${esc(me.looking)}</p>${contactLinks("../")}</header>
-  <section><h2>Projects</h2>${projects.map((p) => projectDoc(p, 3)).join("")}</section>
+  <section><h2>Skills</h2>${skillList()}</section>
   <section><h2>Experience and education</h2>${jobs.map((j) => jobDoc(j, 3)).join("")}</section>
-  <section><h2>Achievements</h2>${achievementList()}</section>
-  <section><h2>Skills</h2>${skillList()}</section>`;
+  <section><h2>Projects</h2>${projects.map((p) => projectDoc(p, 3)).join("")}</section>
+  <section><h2>Achievements</h2>${achievementList()}</section>`;

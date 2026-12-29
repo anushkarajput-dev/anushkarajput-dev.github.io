@@ -147,7 +147,13 @@ export const jobs: Job[] = [
     role: "Software engineering intern",
     when: "Sep 2026 to now",
     where: "Bengaluru",
-    detail: ["I work on AI for contact-centre calls: evaluating language-model features, live transcripts and call analytics."],
+    detail: [
+      "I work on the pipeline that turns live contact-centre calls into transcripts, summaries and alerts. I find what breaks under load, fix it, and check that the AI gets its answers right.",
+      "Load-tested that Kafka pipeline on Kubernetes, against a mock language model I built, and turned the results into a capacity model. Traced its failures to the code behind them, from blocking Kafka acknowledgements to one unhandled database timeout.",
+      "Fixed a crash loop in the Kafka consumers, where one worker's exit forced a rebalance that took down the next. They now survive refused commits and busy locks, and the fix is live in production.",
+      "Built evaluation harnesses for AI call summaries and scam-call detection. The first checks every claim in a summary against the transcript, and I used it to choose a cheaper model and a prompt that misses fewer follow-up tasks.",
+      "Also built the audit trail that records the tokens and cost of every language-model call, and took speaker labels from the on-device model through storage and the API to the transcript view.",
+    ],
   },
   {
     id: "the-algorithm",
@@ -196,7 +202,7 @@ export const places: Record<string, Place> = {
   workshop: { id: "workshop", name: "StallBreaker garage", line: "A part goes missing. Watch the day re-plan.", opens: "projects/stallbreaker", color: 0xff5a1f },
   care: { id: "care", name: "Kinshift house", line: "A shift is cancelled. Watch the desk find cover.", opens: "projects/kinshift", color: 0x2ee6a6 },
   toll: { id: "toll", name: "LLM Gateway toll", line: "Cached questions take the fast lane.", opens: "projects/llm-gateway", color: 0xffc400 },
-  tower: { id: "tower", name: "Sanas signal tower", line: "Where I work on AI for calls.", opens: "experience/sanas", color: 0x38c6ff },
+  tower: { id: "tower", name: "Sanas signal tower", line: "Calls stream in. I find what breaks, and fix it.", opens: "experience/sanas", color: 0x38c6ff },
   stadium: { id: "stadium", name: "The arena", line: "Trophies. Yes, you can knock them over.", opens: "achievements", color: 0xffd76a },
   post: { id: "post", name: "Post office", line: "Say hello.", opens: "contact", color: 0xff3d6e },
   market: { id: "market", name: "Night market", line: "Smaller stalls, more projects.", opens: "projects", color: 0xff8a3d },

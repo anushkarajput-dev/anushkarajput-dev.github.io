@@ -149,10 +149,10 @@ export const jobs: Job[] = [
     where: "Bengaluru",
     detail: [
       "I work on the pipeline that turns live contact-centre calls into transcripts, summaries and alerts. I find what breaks under load, fix it, and check that the AI gets its answers right.",
-      "Load-tested that Kafka pipeline on Kubernetes, against a mock language model I built, and turned the results into a capacity model. Traced its failures to the code behind them, from blocking Kafka acknowledgements to one unhandled database timeout.",
-      "Fixed a crash loop in the Kafka consumers, where one worker's exit forced a rebalance that took down the next. They now survive refused commits and busy locks, and the fix is live in production.",
-      "Built evaluation harnesses for AI call summaries and scam-call detection. The first checks every claim in a summary against the transcript, and I used it to choose a cheaper model and a prompt that misses fewer follow-up tasks.",
-      "Also built the audit trail that records the tokens and cost of every language-model call, and took speaker labels from the on-device model through storage and the API to the transcript view.",
+      "When call traffic spiked, production started falling behind: one failing Kafka worker kept taking down the others. I traced it to how the code handled errors and fixed it. The load that used to crash every worker now crashes none, and the fix is live.",
+      "Led the load tests on Kubernetes, using a stand-in language model I built, and traced the main failures to their causes. I turned the results into an infrastructure ramp-up proposal for leadership: fix the code first, then scale each service, because more servers alone would not have helped.",
+      "Built the tests that check the AI itself. One compares every claim in a call summary with the transcript, and I used it to choose a cheaper model and a prompt that misses fewer follow-up tasks. Another measures how well scam calls are caught.",
+      "Also built the log of what every language-model call costs, and brought speaker labels from the desktop app through to the transcript, so it shows who said what.",
     ],
   },
   {
